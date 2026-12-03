@@ -8,13 +8,13 @@
 
 الموقع العام: [elomami1976.github.io/Dukkan](https://elomami1976.github.io/Dukkan/)
 
-أحدث إصدار: [تنزيل Dukkan-Setup-1.1.0.exe](https://github.com/Elomami1976/Dukkan/releases/download/v1.1.0/Dukkan-Setup-1.1.0.exe) · [Release v1.1.0](https://github.com/Elomami1976/Dukkan/releases/tag/v1.1.0)
+أحدث إصدار: [تنزيل Dukkan-Setup-1.1.1.exe](https://github.com/Elomami1976/Dukkan/releases/download/v1.1.1/Dukkan-Setup-1.1.1.exe) · [Release v1.1.1](https://github.com/Elomami1976/Dukkan/releases/tag/v1.1.1)
 
 مصدر الموقع موجود في [`docs/`](docs/)، ويتم نشره عبر GitHub Pages من فرع `main`. زر التنزيل في الموقع يتحقق من وجود Windows Installer رسمي قبل تفعيله.
 
 ## حالة المشروع
 
-الإصدار `v1.1.0` هو الإصدار الحالي لمستخدمي Windows. يُبنى Windows Installer بصيغة NSIS ويُختبر تثبيته وتشغيله على بيئة Windows نظيفة قبل النشر.
+الإصدار `v1.1.1` هو الإصدار الحالي لمستخدمي Windows. يُبنى Windows Installer بصيغة NSIS ويُختبر تثبيته وتشغيله على بيئة Windows نظيفة قبل النشر.
 
 ## For Users
 
@@ -98,14 +98,14 @@ npm run tauri build
 
 إعداد وتطوير المشروع: **طارق العمامي**  
 Tarek Elomami
-الإصدار الحالي: **1.1.0**
+الإصدار الحالي: **1.1.1**
 
-## لوحة النشاط الجديدة — تحديث 1.1.0
+## لوحة النشاط الجديدة — تحديث 1.1.1
 
-واجهة زجاجية خفيفة، تحليلات بالتكلفة التاريخية، فترات ومقارنات، رسوم محلية، تنبيهات عملية وتخصيص حسب المستخدم والنشاط، مع وضعين بسيط ومتقدم. [دليل عربي](docs/user-guide.html) · [تعريف الحسابات وحدود التنفيذ](docs/DASHBOARD_IMPLEMENTATION.md) · [ملاحظات التحديث](docs/RELEASE_NOTES_dashboard-preview.md). نُشر المثبت المحدث ضمن الإصدار نفسه بعد اجتياز التحقق الآلي على Windows.
+واجهة زجاجية خفيفة، تحليلات بالتكلفة التاريخية، فترات ومقارنات، رسوم محلية، تنبيهات عملية وتخصيص حسب المستخدم والنشاط، مع وضعين بسيط ومتقدم. [دليل عربي](docs/user-guide.html) · [تعريف الحسابات وحدود التنفيذ](docs/DASHBOARD_IMPLEMENTATION.md) · [ملاحظات التحديث](docs/RELEASE_NOTES_v1.1.1.md). نُشر مثبت 1.1.1 بعد اجتياز التحقق الآلي على Windows.
 
 التحقق: `npm run lint`، `npm run build`، `npm test`، `npm run test:e2e`، ثم `cargo +stable test --manifest-path src-tauri/Cargo.toml` وبناء Tauri.
 
 ### متطلبات البناء المحلي لهذا المرشح
 
-استخدم Rust MSVC وMicrosoft C++ Build Tools الحديثة مع حزمة Desktop development with C++ وWindows SDK، وفق [متطلبات Tauri الرسمية](https://v2.tauri.app/start/prerequisites/). رابط Visual Studio 2015 الموجود محلياً لم يجتز ربط هذا المرشح؛ راجع سجل [التحقق](docs/QA_CHECKLIST.md). بعد تجهيز الأدوات شغّل الاختبارات ثم `npm run tauri build`. اكتمل التحقق الأصلي وبناء المثبت وفحص تثبيته وتشغيله على GitHub Actions باستخدام أدوات حديثة، ونُشر الملف المحدث ضمن v1.1.0.
+استخدم Rust MSVC وMicrosoft C++ Build Tools الحديثة مع حزمة Desktop development with C++ وWindows SDK، وفق [متطلبات Tauri الرسمية](https://v2.tauri.app/start/prerequisites/). رابط Visual Studio 2015 الموجود محلياً لم يجتز ربط هذا المرشح؛ راجع سجل [التحقق](docs/QA_CHECKLIST.md). بعد تجهيز الأدوات شغّل الاختبارات ثم `npm run tauri build`. اكتمل التحقق الأصلي وبناء المثبت وفحص تثبيته وتشغيله على GitHub Actions باستخدام أدوات حديثة، ونُشر مثبت v1.1.1.
