@@ -26,7 +26,7 @@
 
 ## فحص 1.1.2 — إقفال السنة المالية وزر التحديث
 
-**لا يُنفَّذ على جهاز عمل.** بيئة Windows معزولة فقط، وببيانات `docs/samples/Dukkan-Sample-Data.json` لا ببيانات محل حقيقي.
+**لا يُنفَّذ على جهاز عمل.** بيئة Windows معزولة فقط، وببيانات `tests/fixtures/Dukkan-Sample-Data.json` لا ببيانات محل حقيقي.
 
 المثبّت: `Dukkan_1.1.2_x64-setup.exe` من مرفق `Dukkan-Windows-build` في [تشغيل 50452028680](https://github.com/Elomami1976/Dukkan/actions/runs/50452028680). ومثبّت 1.1.1 من [إصدار v1.1.1](https://github.com/Elomami1976/Dukkan/releases/tag/v1.1.1).
 
@@ -41,7 +41,7 @@
 
 ### الترقية
 
-- [ ] ثبّت 1.1.1 في البيئة المعزولة، وأكمل الإعداد، واسترجع `Dukkan-Sample-Data.json` من الإعدادات.
+- [ ] ثبّت 1.1.1 في البيئة المعزولة، وأكمل الإعداد، واسترجع `tests/fixtures/Dukkan-Sample-Data.json` من الإعدادات.
 - [ ] تحقق من مطابقة الجدول أعلاه قبل الترقية.
 - [ ] أغلق Dukkan، ثم شغّل `Dukkan_1.1.2_x64-setup.exe` فوقه.
 - [ ] افتح التطبيق: يعرض الشريط الجانبي `v1.1.2`، والجدول أعلاه مطابق كما هو.
