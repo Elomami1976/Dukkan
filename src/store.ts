@@ -287,9 +287,12 @@ export const useAppStore = create<State>()((set, get) => {
       const start = new Date(`${year.endDate}T00:00:00Z`); start.setUTCDate(start.getUTCDate() + 1)
       const end = new Date(start); end.setUTCFullYear(end.getUTCFullYear() + 1); end.setUTCDate(end.getUTCDate() - 1)
       const startDate = start.toISOString().slice(0, 10), endDate = end.toISOString().slice(0, 10)
-      const next: FiscalYear = { id: id('FY'), name: `السنة المالية ${startDate.slice(0, 4)}`, startDate, endDate, status: 'open', createdAt: now() }
-      if (state.fiscalYears.some(y => y.id !== year.id && startDate <= y.endDate && endDate >= y.startDate)) throw new Error('أنشئت السنة التالية مسبقاً؛ راجع السنوات المالية قبل الإقفال')
-      await commit({ fiscalYears: state.fiscalYears.map(y => y.id === year.id ? { ...y, status: 'closed', closedAt: now(), closingSummary: summary } as FiscalYear : y).concat(next) })
+      const overlapping = state.fiscalYears.filter(y => y.id !== year.id && startDate <= y.endDate && endDate >= y.startDate)
+      const adopted = overlapping.length === 1 && overlapping[0].status === 'open' && overlapping[0].startDate === startDate && overlapping[0].endDate === endDate ? overlapping[0] : undefined
+      if (overlapping.length && !adopted) throw new Error('تتداخل السنة التالية مع فترة موجودة لا يطابق نطاقها السنة التالية؛ راجع السنوات المالية قبل الإقفال')
+      const next: FiscalYear = adopted ?? { id: id('FY'), name: `السنة المالية ${startDate.slice(0, 4)}`, startDate, endDate, status: 'open', createdAt: now() }
+      const years = state.fiscalYears.map(y => y.id === year.id ? { ...y, status: 'closed', closedAt: now(), closingSummary: summary } as FiscalYear : y)
+      await commit({ fiscalYears: adopted ? years : years.concat(next) })
       return next
     },
     adjustStock: async (productId, change, reason) => {
