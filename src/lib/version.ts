@@ -1,6 +1,6 @@
 // المصدر الوحيد لرقم إصدار الواجهة. يجب أن يطابق package.json و src-tauri/Cargo.toml
 // و src-tauri/tauri.conf.json. يتحقق من ذلك `npm run check:version`.
-export const APP_VERSION = '1.1.1'
+export const APP_VERSION = '1.1.2'
 
 export const RELEASES_URL = 'https://github.com/Elomami1976/Dukkan/releases'
 const LATEST_RELEASE_API = 'https://api.github.com/repos/Elomami1976/Dukkan/releases/latest'
