@@ -1,0 +1,228 @@
+{
+  "format": "Dukkan Backup",
+  "version": 5,
+  "exportedAt": "2026-12-19T06:27:29.185Z",
+  "data": {
+    "setupComplete": true,
+    "business": {
+      "name": "محل الاختبار",
+      "type": "متجر تجزئة",
+      "phone": "091-0000000",
+      "address": "طرابلس",
+      "taxNumber": "",
+      "logo": "",
+      "primaryColor": "#2563eb",
+      "currency": "الدينار الليبي"
+    },
+    "products": [
+      {
+        "id": "P-c1555491-325e-49ac-b906-8d4f9d799497",
+        "name": "أرز",
+        "sku": "PRD-2d073dd1-8f56-409e-bdbd-dcb02106bd5c",
+        "category": "مواد غذائية",
+        "unit": "كيس",
+        "cost": 2000,
+        "price": 5000,
+        "wholesalePrice": 4000,
+        "stock": 37,
+        "minStock": 5,
+        "trackInventory": true,
+        "trackBatches": false,
+        "trackExpiry": false,
+        "expiryWarningDays": 30,
+        "status": "active"
+      },
+      {
+        "id": "P-05ef75de-fb0c-462f-8705-dd8ad5ecc386",
+        "name": "زيت",
+        "sku": "PRD-32d8a046-699b-4243-be3d-528e3a6053e2",
+        "category": "مواد غذائية",
+        "unit": "لتر",
+        "cost": 3000,
+        "price": 6000,
+        "wholesalePrice": 5000,
+        "stock": 16,
+        "minStock": 3,
+        "trackInventory": true,
+        "trackBatches": false,
+        "trackExpiry": false,
+        "expiryWarningDays": 30,
+        "status": "active"
+      }
+    ],
+    "customers": [
+      {
+        "id": "C-25c72f2d-c2a7-4c25-beff-9288cdc9c5a2",
+        "name": "عميل آجل",
+        "phone": "092-1111111",
+        "city": "طرابلس",
+        "balance": 14000,
+        "purchases": 24000,
+        "lastPurchase": "2026-12-18T09:00:00.000Z"
+      }
+    ],
+    "suppliers": [
+      {
+        "id": "S-298719a3-13c2-410c-aef6-f808358e2258",
+        "name": "مورد الجملة",
+        "phone": "093-2222222",
+        "city": "مصراتة",
+        "balance": 60000,
+        "purchases": 140000,
+        "lastPurchase": "2026-12-18"
+      }
+    ],
+    "sales": [
+      {
+        "id": "SAL-43fa6d1d-7b2f-4253-929f-77b0fc70237c",
+        "customer": "عميل آجل",
+        "total": 24000,
+        "paid": 10000,
+        "date": "2026-12-18T09:00:00.000Z",
+        "cashier": "المدير",
+        "items": 4,
+        "status": "جزئية",
+        "lines": [
+          {
+            "productId": "P-05ef75de-fb0c-462f-8705-dd8ad5ecc386",
+            "name": "زيت",
+            "unit": "لتر",
+            "qty": 4,
+            "price": 6000,
+            "cost": 3000
+          }
+        ],
+        "discount": 0,
+        "customerId": "C-25c72f2d-c2a7-4c25-beff-9288cdc9c5a2",
+        "method": "نقدي",
+        "fiscalYearId": "FY-f3b5edad-01bd-4c1e-908c-b9f7a2bdd463"
+      },
+      {
+        "id": "SAL-1b8e9f86-5321-4982-8572-04048727519e",
+        "customer": "عميل نقدي",
+        "total": 15000,
+        "paid": 15000,
+        "date": "2026-12-18T09:00:00.000Z",
+        "cashier": "المدير",
+        "items": 3,
+        "status": "مدفوعة",
+        "lines": [
+          {
+            "productId": "P-c1555491-325e-49ac-b906-8d4f9d799497",
+            "name": "أرز",
+            "unit": "كيس",
+            "qty": 3,
+            "price": 5000,
+            "cost": 2000
+          }
+        ],
+        "discount": 0,
+        "customerId": "",
+        "method": "نقدي",
+        "fiscalYearId": "FY-f3b5edad-01bd-4c1e-908c-b9f7a2bdd463"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "EXP-aad7ee89-b814-4aa3-af5c-e407759e7490",
+        "category": "نقل",
+        "note": "أجرة توصيل",
+        "amount": 5000,
+        "date": "2026-12-18T09:00:00.000Z",
+        "fiscalYearId": "FY-f3b5edad-01bd-4c1e-908c-b9f7a2bdd463"
+      }
+    ],
+    "purchases": [
+      {
+        "id": "PUR-58642eaa-ee22-475d-a607-5d31cfa446f0",
+        "supplierId": "S-298719a3-13c2-410c-aef6-f808358e2258",
+        "supplier": "مورد الجملة",
+        "date": "2026-12-18",
+        "total": 140000,
+        "paid": 80000,
+        "lines": [
+          {
+            "productId": "P-c1555491-325e-49ac-b906-8d4f9d799497",
+            "name": "أرز",
+            "unit": "كيس",
+            "qty": 40,
+            "price": 5000,
+            "cost": 2000
+          },
+          {
+            "productId": "P-05ef75de-fb0c-462f-8705-dd8ad5ecc386",
+            "name": "زيت",
+            "unit": "لتر",
+            "qty": 20,
+            "price": 6000,
+            "cost": 3000
+          }
+        ],
+        "note": "فاتورة تجريبية",
+        "fiscalYearId": "FY-f3b5edad-01bd-4c1e-908c-b9f7a2bdd463"
+      }
+    ],
+    "movements": [
+      {
+        "id": "MOV-544260c6-1c1c-4ae4-9a31-2a6d47ae7617",
+        "productId": "P-05ef75de-fb0c-462f-8705-dd8ad5ecc386",
+        "name": "زيت",
+        "amount": -4,
+        "balance": 16,
+        "date": "2026-12-18T09:00:00.000Z",
+        "reason": "SAL-43fa6d1d-7b2f-4253-929f-77b0fc70237c"
+      },
+      {
+        "id": "MOV-a9f231fd-062b-463f-8c8b-9aeed1d7ee0e",
+        "productId": "P-c1555491-325e-49ac-b906-8d4f9d799497",
+        "name": "أرز",
+        "amount": -3,
+        "balance": 37,
+        "date": "2026-12-18T09:00:00.000Z",
+        "reason": "SAL-1b8e9f86-5321-4982-8572-04048727519e"
+      },
+      {
+        "id": "MOV-eddbc629-e75f-46ac-882b-86a133bb17b9",
+        "productId": "P-05ef75de-fb0c-462f-8705-dd8ad5ecc386",
+        "name": "زيت",
+        "amount": 20,
+        "balance": 20,
+        "date": "2026-12-18",
+        "reason": "PUR-58642eaa-ee22-475d-a607-5d31cfa446f0"
+      },
+      {
+        "id": "MOV-b5e860cc-0659-4911-b18e-d0679f93b541",
+        "productId": "P-c1555491-325e-49ac-b906-8d4f9d799497",
+        "name": "أرز",
+        "amount": 40,
+        "balance": 40,
+        "date": "2026-12-18",
+        "reason": "PUR-58642eaa-ee22-475d-a607-5d31cfa446f0"
+      }
+    ],
+    "batches": [],
+    "inventoryLosses": [],
+    "supplierReturns": [],
+    "auditEvents": [],
+    "payments": [],
+    "fiscalYears": [
+      {
+        "id": "FY-f3b5edad-01bd-4c1e-908c-b9f7a2bdd463",
+        "name": "الفترة القديمة",
+        "startDate": "2026-01-01",
+        "endDate": "2026-12-18",
+        "status": "open",
+        "createdAt": "2026-12-19T06:27:29.104Z"
+      }
+    ],
+    "categories": [
+      "مواد غذائية",
+      "مشروبات",
+      "منزلية",
+      "خدمات",
+      "أخرى"
+    ],
+    "activeUser": "المدير",
+    "lastBackup": ""
+  }
+}
