@@ -3,7 +3,7 @@ import type { ComponentType, FormEvent, ReactNode, CSSProperties } from 'react'
 import {
   ArrowDownToLine, ArrowUpFromLine, BarChart3, Bell, Box, Calculator, CalendarDays, Check, ChevronDown,
   CircleHelp, ClipboardList, CreditCard, DatabaseBackup, FileBarChart, FileText, Filter, HelpCircle, Home,
-  LayoutGrid, LogOut, Menu, Package, Palette, Plus, Printer, ReceiptText, Search, Settings,
+  LayoutGrid, LogOut, Menu, Package, Palette, Plus, Printer, ReceiptText, RefreshCw, Search, Settings,
   ShieldCheck, ShoppingCart, SlidersHorizontal, Sparkles, Store, Tag, Trash2, TrendingUp, Truck, UserPlus,
   Users, WalletCards, X, Zap
 } from 'lucide-react'
@@ -12,6 +12,7 @@ import { PasswordField } from './components/PasswordField'
 import { POS, Products, Inventory, Sales, Purchases, Customers, Suppliers, Expenses, Reports, UsersPage } from './components/BusinessPages'
 import { Dashboard } from './components/Dashboard'
 import { parseBackup, displayDate } from './lib/data'
+import { APP_VERSION, checkForUpdate, RELEASES_URL, type UpdateCheck } from './lib/version'
 import { download } from './lib/output'
 import type { Business, Product } from './types'
 import { formatMoney, formatNumber, parseMoney } from './lib/money'
@@ -92,7 +93,7 @@ function Sidebar({ page, onNavigate, open, onClose }: { page: Page; onNavigate: 
       <NavItem item={{ id: 'help', label: 'مركز المساعدة', icon: CircleHelp }} active={page === 'help'} onNavigate={onNavigate} />
       <NavItem item={{ id: 'about', label: 'حول النظام', icon: Sparkles }} active={page === 'about'} onNavigate={onNavigate} />
     </nav>
-    <div className="sidebar-footer"><div className="backup-hint"><DatabaseBackup size={18} /><div><b>نسخة احتياطية</b><span>نسخ محلية من الإعدادات</span></div><ArrowUpFromLine size={15} /></div><div className="version">Dukkan <span>v1.1.1</span></div></div>
+    <div className="sidebar-footer"><div className="backup-hint"><DatabaseBackup size={18} /><div><b>نسخة احتياطية</b><span>نسخ محلية من الإعدادات</span></div><ArrowUpFromLine size={15} /></div><div className="version">Dukkan <span>v{APP_VERSION}</span></div></div>
   </aside></>
 }
 
@@ -108,6 +109,15 @@ function PageHeader({ page, onNavigate }: { page: Page; onNavigate: (p: Page) =>
 function SettingsPage({ notify }: { notify: (m: string) => void }) {
   const s = useAppStore(), [draft, setDraft] = useState(s.business), [error, setError] = useState(''), [pending, setPending] = useState(''), [closingYearId, setClosingYearId] = useState(''), [reviewed, setReviewed] = useState(false)
   const nextYear = new Date().getFullYear(), [fiscal, setFiscal] = useState({ name: `السنة المالية ${nextYear}`, startDate: `${nextYear}-01-01`, endDate: `${nextYear}-12-31` })
+  const [update, setUpdate] = useState<UpdateCheck | null>(null), [checking, setChecking] = useState(false), [copied, setCopied] = useState(false)
+  const checkUpdate = async () => {
+    setChecking(true); setCopied(false); setError('')
+    try { setUpdate(await checkForUpdate()) } finally { setChecking(false) }
+  }
+  const copyLink = async (url: string) => {
+    try { await navigator.clipboard.writeText(url); setCopied(true); notify('تم نسخ الرابط') }
+    catch { setError('تعذر نسخ الرابط؛ انسخه يدويًا') }
+  }
   const input = useRef<HTMLInputElement>(null)
   const save = async (e: FormEvent) => { e.preventDefault(); try { await s.updateBusiness(draft); setError(''); notify('تم حفظ بيانات النشاط') } catch (e) { setError(e instanceof Error ? e.message : 'تعذر الحفظ') } }
   const backup = async () => { try { download(s.backup(), 'Dukkan-Backup-' + new Date().toISOString().slice(0, 10) + '.json', 'application/json'); await s.markBackup(); notify('تم تجهيز النسخة الاحتياطية للتنزيل') } catch (e) { setError(e instanceof Error ? e.message : 'تعذر التنزيل') } }
@@ -130,6 +140,14 @@ function SettingsPage({ notify }: { notify: (m: string) => void }) {
   </form><h2>السنة المالية</h2><p>تُربط المبيعات والمشتريات والمصروفات والدفعات تلقائياً بالسنة المفتوحة التي يغطي نطاقها تاريخ العملية.</p>
   <div className="table-card"><table><thead><tr><th>الاسم</th><th>البداية</th><th>النهاية</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>{s.fiscalYears.map(y => <tr key={y.id}><td>{y.name}</td><td>{displayDate(y.startDate)}</td><td>{displayDate(y.endDate)}</td><td>{y.status === 'open' ? 'مفتوحة' : y.status === 'locked' ? 'مقفلة مؤقتاً' : 'مغلقة نهائياً'}</td><td>{y.status !== 'closed' && <div className="toolbar-actions"><button type="button" className="small-action" onClick={() => void s.setFiscalYearStatus(y.id, y.status === 'open' ? 'locked' : 'open').catch(e => setError(e instanceof Error ? e.message : 'تعذر تغيير الحالة'))}>{y.status === 'open' ? 'قفل مؤقت' : 'إعادة فتح'}</button>{(() => { const ended = new Date().toISOString().slice(0, 10) > y.endDate; return <button type="button" className="small-action" disabled={!ended} title={ended ? undefined : `يتاح الإقفال النهائي بعد انتهاء السنة في ${displayDate(y.endDate)}`} onClick={() => { setReviewed(false); setClosingYearId(y.id) }}>إنهاء السنة</button> })()}</div>}</td></tr>)}</tbody></table></div>
   <form className="form-grid" onSubmit={addFiscal}><label>اسم السنة<input required value={fiscal.name} onChange={e => setFiscal({ ...fiscal, name: e.target.value })} /></label><label>تاريخ البداية<input type="date" required value={fiscal.startDate} onChange={e => setFiscal({ ...fiscal, startDate: e.target.value })} /></label><label>تاريخ النهاية<input type="date" required value={fiscal.endDate} onChange={e => setFiscal({ ...fiscal, endDate: e.target.value })} /></label><div><button className="btn secondary" type="submit"><Plus size={18} />إضافة سنة مالية</button></div></form>
+  <h2>إصدار البرنامج</h2><p>الإصدار الحالي {APP_VERSION}. الفحص يسأل صفحة إصدارات Dukkan عن أحدث إصدار منشور، ولا يرسل أي بيانات عن نشاطك، ولا ينزّل أو يثبّت شيئًا بنفسه.</p>
+  <div className="toolbar-actions"><button className="btn secondary" type="button" disabled={checking} onClick={() => void checkUpdate()}><RefreshCw size={18} />{checking ? 'جارٍ الفحص…' : 'فحص التحديثات'}</button></div>
+  {update && <div className="update-result" role="status">{
+    update.state === 'available' ? <><p><b>يتوفر إصدار أحدث: {update.version}</b></p><p>أنشئ نسخة احتياطية قبل التحديث، ثم نزّل المثبّت من صفحة الإصدار وشغّله.</p><p className="update-link"><code>{update.url}</code></p><div className="toolbar-actions"><button className="btn secondary" type="button" onClick={() => void copyLink(update.url)}>{copied ? 'تم النسخ' : 'نسخ الرابط'}</button></div></>
+    : update.state === 'current' ? <p>تستخدم أحدث إصدار منشور ({update.version}).</p>
+    : update.state === 'offline' ? <><p>تعذر الوصول إلى الإنترنت. Dukkan يعمل دون اتصال، والفحص وحده هو ما يحتاج إليه.</p><p className="update-link"><code>{RELEASES_URL}</code></p></>
+    : <><p>تعذر قراءة أحدث إصدار. راجع صفحة الإصدارات يدويًا.</p><p className="update-link"><code>{RELEASES_URL}</code></p></>
+  }</div>}
   <h2>النسخ الاحتياطي</h2><p>آخر نسخة: {s.lastBackup ? displayDate(s.lastBackup) : 'لم تنشأ نسخة بعد'}</p><div className="toolbar-actions"><button className="btn secondary" onClick={backup}><DatabaseBackup size={18} />إنشاء نسخة</button><button className="btn secondary" onClick={() => input.current?.click()}><ArrowUpFromLine size={18} />استرجاع</button><input ref={input} type="file" hidden accept=".json,application/json" onChange={e => void restore(e.target.files?.[0])} /></div>{error && <p role="alert" className="form-error">{error}</p>}
   {pending && <Modal title="تأكيد استرجاع النسخة" onClose={() => setPending('')}><div className="dialog-body"><p>سيتم استبدال بيانات النشاط الحالية ببيانات النسخة المحددة. حسابات المستخدمين الحالية ستبقى كما هي.</p><button className="btn secondary" onClick={() => void backup()}>تنزيل نسخة من البيانات الحالية</button><button className="btn primary" onClick={async () => { try { await s.restoreBackup(pending); setDraft(useAppStore.getState().business); setPending(''); notify('تم استرجاع البيانات') } catch (e) { setError(e instanceof Error ? e.message : 'تعذر الاسترجاع'); setPending('') } }}>تأكيد الاسترجاع</button></div></Modal>}
   {closingYearId && (() => { const y = s.fiscalYears.find(x => x.id === closingYearId); if (!y) return null; const inYear = (date: string) => date.slice(0, 10) >= y.startDate && date.slice(0, 10) <= y.endDate; const salesRows = s.sales.filter(x => x.fiscalYearId === y.id || (!x.fiscalYearId && inYear(x.date))), sales = salesRows.reduce((n, x) => n + x.total, 0), cost = salesRows.reduce((n, x) => n + (x.lines || []).reduce((a, l) => a + l.qty * l.cost, 0), 0), expenses = s.expenses.filter(x => x.fiscalYearId === y.id || (!x.fiscalYearId && inYear(x.date))).reduce((n, x) => n + x.amount, 0), losses = s.inventoryLosses.filter(x => inYear(x.date)).reduce((n, x) => n + x.totalCost, 0); return <Modal title={`إنهاء ${y.name}`} onClose={() => setClosingYearId('')}><div className="dialog-body"><p>راجع الملخص قبل الإقفال. ستستمر كميات المخزون وديون العملاء ومستحقات الموردين في السنة التالية تلقائياً.</p><div className="summary-strip"><div><span>المبيعات</span><b>{formatMoney(sales)}</b></div><div><span>تكلفة البضاعة</span><b>{formatMoney(cost)}</b></div><div><span>المصروفات والخسائر</span><b>{formatMoney(expenses + losses)}</b></div><div><span>الربح التقديري</span><b>{formatMoney(sales - cost - expenses - losses)}</b></div></div><label className="confirm-check"><input type="checkbox" checked={reviewed} onChange={e => setReviewed(e.target.checked)} /> راجعت المخزون وأرصدة العملاء والموردين وأفهم أن الإغلاق النهائي لا يمكن التراجع عنه.</label><button className="btn primary" disabled={!reviewed} onClick={async () => { try { download(s.backup(), `Dukkan-Pre-Close-${y.endDate}.json`, 'application/json'); await s.markBackup(); const next = await s.closeFiscalYear(y.id); setClosingYearId(''); setReviewed(false); notify(`تم إقفال السنة وفتح ${next.name}`) } catch (e) { setError(e instanceof Error ? e.message : 'تعذر إقفال السنة'); setClosingYearId('') } }}>إنشاء نسخة وإقفال السنة</button></div></Modal> })()}</div>
@@ -203,7 +221,7 @@ function About() {
       <section className="about-section"><Sparkles size={25} /><h3>رؤية التطوير</h3><p>أن تكون التقنية قريبة من الناس، مفهومة لهم، ومساندة لرزقهم؛ أداة تختصر الوقت وتحفظ الحقوق وتساعد النشاط الصغير على التنظيم والنمو بثقة.</p></section>
     </div>
     <section className="developer-message"><div className="developer-name"><span>إعداد وتطوير</span><strong>طارق العمامي</strong><small>Tarek Elomami</small></div><blockquote>«أقدّم Dukkan إيمانًا بأن خدمة الناس تبدأ بفهم احتياجاتهم اليومية. رسالتي أن أجعل التقنية وسيلة للتيسير وحفظ الجهد والحقوق، وأن أضع بين يدي صاحب العمل أداة صادقة وبسيطة تعينه على رزقه وخدمة مجتمعه.»</blockquote></section>
-    <footer className="about-footer"><b>Dukkan v1.1.1</b><span>صُمم بعناية لخدمة أصحاب الأعمال في ليبيا</span></footer>
+    <footer className="about-footer"><b>Dukkan v{APP_VERSION}</b><span>صُمم بعناية لخدمة أصحاب الأعمال في ليبيا</span></footer>
   </div>
 }
 
