@@ -30,6 +30,7 @@ declare module 'lucide-react' {
   export const Plus: ComponentType<IconProps>
   export const Printer: ComponentType<IconProps>
   export const ReceiptText: ComponentType<IconProps>
+  export const RefreshCw: ComponentType<IconProps>
   export const Search: ComponentType<IconProps>
   export const Settings: ComponentType<IconProps>
   export const ShieldCheck: ComponentType<IconProps>
