@@ -275,6 +275,7 @@ export const useAppStore = create<State>()((set, get) => {
     closeFiscalYear: async yearId => {
       access(true); const state = get(), year = state.fiscalYears.find(y => y.id === yearId)
       if (!year || year.status === 'closed') throw new Error('السنة المالية غير متاحة للإقفال')
+      if (now().slice(0, 10) <= year.endDate) throw new Error(`لا يمكن الإقفال النهائي قبل انتهاء السنة المالية في ${year.endDate}`)
       if (!state.lastBackup) throw new Error('أنشئ نسخة احتياطية قبل إقفال السنة')
       const inYear = (date: string) => { const key = date.slice(0, 10); return key >= year.startDate && key <= year.endDate }
       const salesRows = state.sales.filter(x => x.fiscalYearId === year.id || (!x.fiscalYearId && inYear(x.date)))

@@ -83,10 +83,27 @@ describe('accounts and backups', () => {
     const s = useAppStore.getState(), year = s.fiscalYears[0]
     await expect(s.addFiscalYear('متداخلة', year.startDate, year.endDate)).rejects.toThrow('تتداخل')
     await s.markBackup()
+    vi.useFakeTimers(); vi.setSystemTime(new Date(`${year.endDate}T12:00:00Z`))
+    await expect(s.closeFiscalYear(year.id)).rejects.toThrow('لا يمكن الإقفال النهائي قبل انتهاء السنة')
+    vi.setSystemTime(new Date(`${year.endDate}T12:00:00Z`)); vi.advanceTimersByTime(86400000)
     const next = await s.closeFiscalYear(year.id)
-    expect(next.startDate).toBe('2027-01-01')
+    vi.useRealTimers()
+    const yearStart = Number(year.endDate.slice(0, 4)) + 1
+    expect(next.startDate).toBe(`${yearStart}-01-01`)
     expect(useAppStore.getState().fiscalYears.find(y => y.id === year.id)?.closingSummary).toBeTruthy()
     await expect(s.setFiscalYearStatus(year.id, 'open')).rejects.toThrow('لا يمكن إعادة فتحها')
+  })
+  it('blocks sales in the new year until the admin closes, and refuses to close once the next year was added by hand', async () => {
+    const { product } = await seed(), s = useAppStore.getState(), year = s.fiscalYears[0]
+    const nextYear = Number(year.endDate.slice(0, 4)) + 1
+    vi.useFakeTimers(); vi.setSystemTime(new Date(`${nextYear}-01-01T02:01:00+02:00`))
+    await expect(s.completeSale([{ productId: product.id, qty: 1 }], 5000, '', 'نقدي', 0)).rejects.toThrow('لا توجد سنة مالية تغطي تاريخ العملية')
+    await s.addFiscalYear(`السنة المالية ${nextYear}`, `${nextYear}-01-01`, `${nextYear}-12-31`)
+    const sale = await useAppStore.getState().completeSale([{ productId: product.id, qty: 1 }], 5000, '', 'نقدي', 0)
+    expect(sale.fiscalYearId).not.toBe(year.id)
+    await useAppStore.getState().markBackup()
+    await expect(useAppStore.getState().closeFiscalYear(year.id)).rejects.toThrow('أنشئت السنة التالية مسبقاً')
+    vi.useRealTimers()
   })
   it('hashes passwords and requires login after logout', async () => {
     expect(saved).not.toContain('test-only-123')
